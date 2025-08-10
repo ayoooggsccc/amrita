@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>For Amrita</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap');
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #f7e6f2, #fadadd);
+    font-family: 'Playfair Display', serif;
+    color: #5a2a4a;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .container {
+    background: rgba(255, 255, 255, 0.85);
+    padding: 40px 50px;
+    max-width: 600px;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(90, 42, 74, 0.3);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+  }
+
+  h1 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 4rem;
+    margin-bottom: 20px;
+    color: #a02e63;
+    text-shadow: 0 0 10px #d58bb8;
+  }
+
+  p {
+    font-size: 1.3rem;
+    line-height: 1.7;
+    margin: 20px 0;
+  }
+
+  .signature {
+    margin-top: 40px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 2.5rem;
+    color: #b14579;
+  }
+
+  /* Floating hearts animation */
+  .heart {
+    position: fixed;
+    width: 30px;
+    height: 30px;
+    background: #f8a5c2;
+    transform: rotate(-45deg);
+    animation: floatUp 7s linear infinite;
+    opacity: 0.7;
+    border-radius: 15px 15px 0 0;
+    box-shadow:
+      15px 0 0 #f8a5c2,
+      0 15px 0 #f8a5c2;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: "";
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background: #f8a5c2;
+    border-radius: 15px 15px 0 0;
+  }
+
+  .heart::before {
+    top: -15px;
+    left: 0;
+  }
+
+  .heart::after {
+    left: 15px;
+    top: 0;
+  }
+
+  @keyframes floatUp {
+    0% {
+      transform: translateY(0) rotate(-45deg);
+      opacity: 0.7;
+    }
+    100% {
+      transform: translateY(-800px) rotate(-45deg);
+      opacity: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h1>For Amrita</h1>
+  <p><strong>My Dearest Amrita,</strong></p>
+  <p>From the moment I met you, my world transformed into a place where dreams softly dance with reality. Your smile lights up the darkest days, and your laughter is the sweetest melody I’ve ever known.</p>
+  <p>In every whisper of the wind and every twinkle of the stars, I find reminders of how deeply I cherish you. You are my calm in the storm, my warmth on a cold night, and the forever song in my heart.</p>
+  <p>With you, every moment is magic, every day a beautiful adventure. I promise to hold your hand through all seasons, to love you endlessly, and to be your biggest admirer in this journey called life.</p>
+  <p class="signature">Forever yours,<br />Anjal Masrangi</p>
+</div>
+
+<script>
+  // Create floating hearts randomly across the screen
+  function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.animationDuration = 5 + Math.random() * 5 + 's';
+    heart.style.opacity = Math.random();
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 7000);
+  }
+
+  setInterval(createHeart, 500);
+</script>
+
+</body>
+</html>
